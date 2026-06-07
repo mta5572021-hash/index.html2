@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гліб Моісеєнко — Випускна робота</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #6c3df4;
+  --purple-dark: #4d23c8;
+  --purple-light: #ede8fe;
+  --purple-pale: #f7f5ff;
+  --ink: #1a1025;
+  --ink-mid: #4a3f62;
+  --ink-dim: #8b7ca8;
+  --white: #ffffff;
+  --cream: #fdfcff;
+  --border: rgba(108,61,244,0.12);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+  position: relative;
+  padding: 80px 60px 70px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(108,61,244,0.08) 0%, transparent 70%);
+  top: -200px; right: -100px;
+  pointer-events: none;
+}
+header::after {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(108,61,244,0.05) 0%, transparent 70%);
+  bottom: -100px; left: 40px;
+  pointer-events: none;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.header-text { flex: 1; }
+
+.header-label {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--purple);
+  background: var(--purple-light);
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+  animation: fadeUp 0.7s ease both;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  animation: fadeUp 0.7s 0.1s ease both;
+  text-align: left;
+  color: var(--ink);
+}
+
+header h1 em {
+  font-style: normal;
+  color: var(--purple);
+}
+
+.header-sub {
+  margin-top: 18px;
+  font-size: 1.05rem;
+  color: var(--ink-mid);
+  line-height: 1.7;
+  max-width: 420px;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+.header-avatar {
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-light), #ddd5ff);
+  border: 3px solid var(--purple-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  flex-shrink: 0;
+  animation: fadeUp 0.7s 0.15s ease both;
+  box-shadow: 0 12px 40px rgba(108,61,244,0.15);
+}
+
+/* NAV */
+nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  padding: 0 60px;
+}
+
+nav a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  text-decoration: none;
+  padding: 18px 20px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+nav a:hover { color: var(--purple); border-bottom-color: var(--purple); }
+
+/* MAIN */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.section-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-tag::after {
+  content: '';
+  flex: 1;
+  max-width: 40px;
+  height: 1px;
+  background: var(--purple);
+  opacity: 0.4;
+}
+
+section {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--border);
+}
+section:last-child { border-bottom: none; }
+
+section > h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 40px;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+
+/* ABOUT CARDS */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.about-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 24px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.about-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--purple-pale), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.about-card:hover {
+  border-color: rgba(108,61,244,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(108,61,244,0.1);
+}
+.about-card:hover::before { opacity: 1; }
+
+.about-card .icon { font-size: 2rem; margin-bottom: 14px; position: relative; }
+.about-card h3 {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 8px;
+  position: relative;
+}
+.about-card p { font-size: 0.95rem; color: var(--ink-mid); line-height: 1.6; position: relative; }
+
+/* HOBBY TILES */
+.hobbies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.hobby-tile {
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, var(--purple-light), #ddd5ff);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--purple-dark);
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px dashed rgba(108,61,244,0.25);
+  transition: all 0.3s;
+}
+.hobby-tile .tile-icon { font-size: 2.2rem; }
+.hobby-tile:hover { transform: scale(1.02); box-shadow: 0 8px 24px rgba(108,61,244,0.15); }
+
+.img-note {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+  background: var(--purple-pale);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-top: 16px;
+  display: inline-block;
+}
+
+/* PROJECTS */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.project-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.25s;
+}
+
+.project-label { display: flex; flex-direction: column; }
+
+.project-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--ink-dim);
+  margin-bottom: 6px;
+  transition: color 0.25s;
+}
+
+.arrow {
+  font-size: 1rem;
+  color: var(--purple);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: all 0.25s;
+}
+
+.project-btn:hover {
+  background: var(--purple);
+  color: var(--white);
+  border-color: var(--purple);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(108,61,244,0.25);
+}
+.project-btn:hover .project-num { color: rgba(255,255,255,0.6); }
+.project-btn:hover .arrow { opacity: 1; transform: translateX(0); color: white; }
+
+/* SOCIALS */
+.socials-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: var(--white);
+  border: 1px dashed var(--border);
+  border-radius: 100px;
+  color: var(--ink-dim);
+  text-decoration: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  transition: all 0.2s;
+  opacity: 0.7;
+}
+.social-btn:hover { border-color: var(--purple); color: var(--purple); background: var(--purple-pale); opacity: 1; }
+
+/* FOOTER */
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+  padding: 32px 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+footer span { color: var(--purple); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.active { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  header { padding: 48px 24px 40px; }
+  .header-inner { flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
+  .header-avatar { width: 100px; height: 100px; font-size: 3rem; }
+  .nav-inner { padding: 0 24px; overflow-x: auto; }
+  main { padding: 0 24px; }
+  .about-grid, .hobbies-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-text">
+      <div class="header-label">Випускна робота · Курс вебдизайну · 2026</div>
+      <h1>Гліб<br><em>Моісеєнко</em></h1>
+      <p class="header-sub">13 років. Захоплююсь UI/UX дизайном, люблю грати та вчитися створювати красиві сайти.</p>
+    </div>
+    <div class="header-avatar">🧑‍💻</div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#about">Про мене</a>
+    <a href="#projects">Роботи</a>
+  </div>
+</nav>
+
+<main>
+
+  <section id="about">
+    <div class="section-tag reveal">001</div>
+    <h2 class="reveal">Про мене</h2>
+
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <div class="icon">🎨</div>
+        <h3>Дизайн</h3>
+        <p>Захоплююсь UI/UX — люблю, коли інтерфейс виглядає гарно і зручно.</p>
+      </div>
+      <div class="about-card reveal reveal-d1">
+        <div class="icon">🎮</div>
+        <h3>Ігри</h3>
+        <p>Люблю грати — це допомагає бачити, що робить досвід захопливим.</p>
+      </div>
+      <div class="about-card reveal reveal-d2">
+        <div class="icon">💡</div>
+        <h3>Навчання</h3>
+        <p>Опановую HTML, CSS та основи вебдизайну на цьому курсі.</p>
+      </div>
+    </div>
+
+    
+  </section>
+
+  <section id="projects">
+    <div class="section-tag reveal">002</div>
+    <h2 class="reveal">Мої роботи курсу</h2>
+    <div class="projects-grid">
+      <a href="base.html" target="_blank" class="project-btn reveal">
+        <div class="project-label"><div class="project-num">01</div>Перша робота</div>
+        <span class="arrow">→</span>
+      </a>
+      <a href="symbols.html" target="_blank" class="project-btn reveal reveal-d1">
+        <div class="project-label"><div class="project-num">02</div>Форматування тексту</div>
+        <span class="arrow">→</span>
+      </a>
+      <a href="gradient.html" target="_blank" class="project-btn reveal">
+        <div class="project-label"><div class="project-num">03</div>Градієнти</div>
+        <span class="arrow">→</span>
+      </a>
+      <a href="blocks.html" target="_blank" class="project-btn reveal reveal-d1">
+        <div class="project-label"><div class="project-num">04</div>Блоки</div>
+        <span class="arrow">→</span>
+      </a>
+      <a href="table.html" target="_blank" class="project-btn reveal">
+        <div class="project-label"><div class="project-num">05</div>Таблиці</div>
+        <span class="arrow">→</span>
+      </a>
+      <a href="links.html" target="_blank" class="project-btn reveal reveal-d1">
+        <div class="project-label"><div class="project-num">06</div>Кнопки та посилання</div>
+        <span class="arrow">→</span>
+      </a>
+      <a href="lists.html" target="_blank" class="project-btn reveal reveal-d1">
+        <div class="project-label"><div class="project-num">07</div>Списки</div>
+        <span class="arrow">→</span>
+      </a>
+            <a href="images.html" target="_blank" class="project-btn reveal reveal-d1">
+        <div class="project-label"><div class="project-num">08</div>Зображення</div>
+        <span class="arrow">→</span>
+      </a>
+
+            <a href="site.html" target="_blank" class="project-btn reveal reveal-d1">
+        <div class="project-label"><div class="project-num">09</div>Сайт</div>
+        <span class="arrow">→</span>
+      </a>
+
+            <a href="Ukraine.html" target="_blank" class="project-btn reveal reveal-d1">
+        <div class="project-label"><div class="project-num">10</div>Текст</div>
+        <span class="arrow">→</span>
+      </a>
+
+            <a href="map.html" target="_blank" class="project-btn reveal reveal-d1">
+        <div class="project-label"><div class="project-num">11</div>Тег map</div>
+        <span class="arrow">→</span>
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 <span>Гліб Моісеєнко</span> · Випускна робота курсу вебдизайну
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
